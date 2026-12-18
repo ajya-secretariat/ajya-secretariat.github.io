@@ -12,7 +12,7 @@
 
 const AJYA_PAGES = [
   { key: "home", href: "index.html#home", en: "HOME", ja: "ホーム" },
-  { key: "about", href: "about.html", en: "ABOUT", ja: "AJYAについて" },
+  { key: "about", href: "about.html", en: "ABOUT", ja: "AJYAについて" },  { key: "members", href: "members.html", en: "MEMBERS", ja: "メンバー" },
   { key: "activities", href: "activities.html", en: "ACTIVITIES", ja: "活動紹介" },
   { key: "projects", href: "projects.html", en: "PROJECTS", ja: "プロジェクト" },
   { key: "events", href: "events.html", en: "EVENTS", ja: "イベント" },
@@ -24,6 +24,7 @@ const AJYA_PAGES = [
 const AJYA_MAIN_KEYS = [
   "home",
   "about",
+  "members",
   "activities",
   "projects",
   "events"
