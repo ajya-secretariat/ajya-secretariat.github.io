@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Members — AJYA</title>
+<style>
+  :root{
+    --navy:#101D35; --navy-light:#1D3152; --orange:#F28C28; --orange-dark:#D97716;
+    --white:#FFFFFF; --background:#F5F7FA; --border:#E1E6ED; --text:#101D35; --muted:#5B6575;
+    --shadow:0 10px 25px rgba(16,29,53,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Arial,"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:var(--text);background:var(--white);line-height:1.7}
+  .page-hero{padding:95px 8%;background:linear-gradient(130deg,#101D35 0%,#1D3152 100%);color:var(--white);text-align:center;position:relative;overflow:hidden}
+  .page-hero:after{content:"";position:absolute;width:320px;height:320px;border:1px solid rgba(242,140,40,.3);border-radius:50%;right:-75px;top:-140px}
+  .page-hero .subtitle{margin-bottom:18px;color:var(--orange);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+  .page-hero h1{margin-bottom:20px;font-size:clamp(34px,5vw,58px);letter-spacing:-.5px;line-height:1.35}
+  .page-hero p{max-width:780px;margin:0 auto;color:#DDE5F0;font-size:16px;line-height:1.9}
+  .section{padding:90px 8%;background:var(--background)}
+  .section-inner{max-width:1200px;margin:0 auto}
+  .section-label{margin-bottom:15px;color:var(--orange-dark);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+  .section h2{margin-bottom:24px;color:var(--navy);font-size:clamp(28px,3.5vw,42px);line-height:1.25}
+  .note{color:var(--muted);font-size:13px;margin-bottom:26px}
+  .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+  .card{background:var(--white);border:1px solid var(--border);border-radius:12px;box-shadow:0 8px 30px rgba(16,29,53,.045);padding:28px 22px;text-align:center;transition:transform .25s ease}
+  .card:hover{transform:translateY(-4px)}
+  .photo{width:84px;height:84px;border-radius:50%;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;background:var(--navy);color:var(--white);font-size:26px;font-weight:900;letter-spacing:-1px}
+  .photo span{color:var(--orange)}
+  .photo img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+  .name{font-weight:700;font-size:16px;color:var(--navy)}
+  .role{font-size:12px;font-weight:700;letter-spacing:.6px;color:var(--orange-dark);margin:5px 0 10px;text-transform:uppercase}
+  .bio{font-size:13.5px;line-height:1.85;color:var(--muted);text-align:left}
+  .bio-todo{color:#9AA5B5}
+  .sample .name{color:#9AA5B5}
+  .sample .bio{color:#9AA5B5}
+  .sample .photo{background:#C7D0DD;color:#fff}
+  footer{padding:40px 8%;background:var(--navy);color:#DDE5F0;text-align:center}
+  footer .logo{font-size:26px;font-weight:900;letter-spacing:-1.5px;color:#fff;margin-bottom:8px}
+  footer .logo span{color:var(--orange)}
+  footer p{font-size:13px;line-height:1.8}
+  @media(max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:768px){.page-hero{padding:75px 6%}.section{padding:65px 6%}.grid{grid-template-columns:1fr}}
+</style>
+<link href="style.css" rel="stylesheet">
+<script defer src="script.js"></script>
+</head>
+<body class="renewal-inner page-members">
+<header class="header"><a class="logo" href="index.html#home">AJYA<span>.</span></a></header>
+
+<div class="page-hero">
+  <p class="subtitle">Members</p>
+  <h1>The People Behind AJYA</h1>
+  <p>AJYA is run by young people from Africa and Japan. Here are the members working on TICAD Youth Drive 2027 in Osaka.</p>
+</div>
+
+<section class="section">
+  <div class="section-inner">
+    <p class="section-label">Team</p>
+    <h2>Members</h2>
+
+    <p class="section-label">TICAD Youth Initiative</p>
+    <h2>Co-chairs</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="photo"><img src="images/members/david-kpondehou-closeup.jpg" alt="David Kpondehou"></div>
+        <div class="name">David Kpondehou</div>
+        <div class="role">Co-chair / Overall Coordination</div>
+        <p class="bio">David is from Benin. He is Co-chair of the Youth TICAD Initiative and President of Africa Diaspora Network Japan. At Pasona Future Gateway, he helps Japanese and African companies work together. He co-founded Africa Samurai, which teaches IT skills to young people in Benin, and PANAF', which brings African food and culture to Japan. He believes young Africans and Japanese can shape the partnership between their continents themselves. His goal is to turn TICAD's commitments into real jobs, skills and businesses for his generation.</p>
+      </div>
+      <div class="card">
+        <div class="photo">Y<span>Y</span></div>
+        <div class="name">Yuki Yasumiba</div>
+        <div class="role">Co-chair, TICAD Youth Initiative</div>
+      </div>
+      <div class="card">
+        <div class="photo"><img src="images/members/terry-otieno.jpg" alt="Terry Otieno"></div>
+        <div class="name">Terry Otieno</div>
+        <div class="role">Co-chair, TICAD Youth Initiative</div>
+        <p class="bio">Terry is a co-chair of the TICAD Youth Initiative and the Policy Lead at Africa Diaspora Network Japan (ADNJ). She is a public policy specialist with a decade of professional experience in disaster risk reduction, climate adaptation, civil society engagement in UN policy processes, and business development in the private sector. She has authored two global policy frameworks recognized by UNDRR at GP2025 and by Japan's Ministry of Foreign Affairs at TICAD 9. She holds a master's degree in Public Policy and Administration.</p>
+      </div>
+      <div class="card">
+        <div class="photo">A<span>S</span></div>
+        <div class="name">Ami Saito</div>
+        <div class="role">Co-chair, TICAD Youth Initiative</div>
+      </div>
+    </div>
+    <p class="section-label" style="margin-top:60px">Youth TICAD 2027</p>
+    <h2>Event Team</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="photo"><img src="images/members/fuma-tanaka.jpg" alt="Fuma Tanaka"></div>
+        <div class="name">Fuma Tanaka</div>
+        <div class="role">Overall Coordination</div>
+        <p class="bio">Fuma is a civil engineer at Shimizu Corporation in Tokyo and a licensed Professional Engineer with a master's in civil engineering. He has worked on roads in Uganda and port rehabilitation in Tanzania, and in Japan on offshore wind power and Shinkansen projects. At Youth TICAD 2025, his compost toilet team won second prize, and he later built the toilets with local workers in Tanzania. He co-coordinates TICAD Youth Drive 2027, believing young people in Africa and Japan can build real projects together.</p>
+      </div>
+      <div class="card">
+        <div class="photo"><img src="images/members/caroline-awuye.jpg" alt="Caroline Awuye"></div>
+        <div class="name">Caroline Awuye</div>
+        <div class="role">Participant Support</div>
+        <p class="bio">Caroline is a public administration and sustainable development professional with over a decade of experience in governance, programme coordination, stakeholder management, and partnership building. As a member of Africa Diaspora Network Japan, she was part of the overall coordination team of TICAD Youth Drive 2026. She holds an MA in Governance and Sustainable Development and an MPhil in Environmental Science. Her research focuses on urban sustainability and applying the SDGs at the local level.</p>
+      </div>
+      <div class="card">
+        <div class="photo">M<span>Y</span></div>
+        <div class="name">Mio Yuki</div>
+        <div class="role">Participant Recruitment</div>
+      </div>
+      <div class="card">
+        <div class="photo">M<span>P</span></div>
+        <div class="name">Mael Pidjou</div>
+        <div class="role">Budget Management</div>
+      </div>
+      <div class="card">
+        <div class="photo">N<span>E</span></div>
+        <div class="name">Nebi Evina</div>
+        <div class="role">Mentors</div>
+        <p class="bio">Nebi is President of Africa Asia Youth Nest (AAYN), a youth-led organization building lasting bridges between Africa and Japan. From Cameroon and based in Japan, he turns dialogue into concrete action, bringing young voices into policy conversations and rallying partners across borders. A financial risk and data engineering professional with a master's in mechanical engineering, he combines analytical rigor with community leadership. Fluent in English and Japanese, he works across cultures, sectors and generations to create real impact.</p>
+      </div>
+      <div class="card">
+        <div class="photo">W<span>K</span></div>
+        <div class="name">Winnie Karugi</div>
+        <div class="role">Mentors</div>
+      </div>
+      <div class="card">
+        <div class="photo">M<span>N</span></div>
+        <div class="name">Marina Noda</div>
+        <div class="role">Programme &amp; Event-day Operations</div>
+      </div>
+      <div class="card">
+        <div class="photo"><img src="images/members/jewel-hatta.jpg" alt="Jewel Hatta"></div>
+        <div class="name">Jewel Hatta</div>
+        <div class="role">Programme &amp; Event-day Operations</div>
+        <p class="bio">Jewel has Japanese and Ghanaian roots and is a Business Development Manager at Axcel Africa, supporting Japanese companies across African markets. Her work includes market research, feasibility studies, project management, and partnership development with businesses, governments, and international organizations. She is passionate about Africa's economic development and the private sector's role in sustainable growth, and aims to strengthen Japan-Africa economic ties and create opportunities for collaboration.</p>
+      </div>
+      <div class="card">
+        <div class="photo"><img src="images/members/leopoldo-sanca.jpg" alt="Leopoldo Sanca"></div>
+        <div class="name">Leopoldo Sanca</div>
+        <div class="role">Awards &amp; Judging Support</div>
+        <p class="bio">Leopoldo is from Guinea-Bissau. He holds a master's in International Educational Cooperation from Naruto University of Education, Japan, and a bachelor's in Economics and Management. His work spans university teaching, education research, and commercial management. He founded Nô Pensa Guiné, an initiative expanding access to educational opportunities, and is a member of AAYN, connecting African and Asian youth through co-creation. His interests include education policy, youth development, and international cooperation.</p>
+      </div>
+      <div class="card">
+        <div class="photo"><img src="images/members/florence-ahorlu.jpg" alt="Florence Delali Ahorlu"></div>
+        <div class="name">Florence Delali Ahorlu</div>
+        <div class="role">Publicity</div>
+        <p class="bio">Florence is a marketer in Accra with five years of experience in content, brand and market research, including marketing for a food delivery platform serving African diaspora customers and field research in Ghana for market entry. She is the founder of MegaQuest, a voice intelligence platform for African languages, and is doing an MBA in Entrepreneurship and Innovation at UPSA. At AJYA she looks after marketing and PR. She loves Japan and Ghana learning from each other, and wants people to hear about it.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="logo">AJYA<span>.</span></div>
+  <p>Africa &amp; Japan Youth Alliance</p>
+</footer>
+
+</body>
+</html>
