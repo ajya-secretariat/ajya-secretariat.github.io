@@ -57,7 +57,7 @@ const translations = {
     projectsTitle: "FEATURED PROJECT",
 
     contactTitle: "CONTACT",
-    contactDescription: "Contact information coming soon.",
+    contactDescription: "Contact us at ajya.secretariat@gmail.com.",
 
     more: "MORE",
     menu: "MENU",
@@ -74,14 +74,14 @@ const translations = {
     aboutDescription:
       "日アフリカユース連合（AJYA）は、アフリカと日本の若者をつなぐ団体です。",
 
-    activitiesTitle: "3つの柱と2つの基盤",
+    activitiesTitle: "3つの柱と2つの土台",
     activitiesDescription:
       "若者主体の行動を支える共通の枠組みです。",
 
     projectsTitle: "主要プロジェクト",
 
     contactTitle: "お問い合わせ",
-    contactDescription: "お問い合わせ先は準備中です。",
+    contactDescription: "お問い合わせは ajya.secretariat@gmail.com までご連絡ください。",
 
     more: "その他",
     menu: "メニュー",
