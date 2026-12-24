@@ -166,7 +166,7 @@ function buildHeader() {
   const logo = document.createElement("a");
   logo.href = "index.html#home";
   logo.className = "logo";
-  logo.innerHTML = "AJYA<span>.</span>";
+  logo.style.height='auto';logo.style.overflow='visible';logo.innerHTML='<img class="logo-img" src="images/ajya-logo-horizontal.jpg" alt="AJYA" style="display:block;height:48px;width:auto;max-width:38vw;object-fit:contain">';
   logo.setAttribute("aria-label", "AJYA Home");
 
   const desktopNav = document.createElement("nav");
