@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>TICAD Youth Drive 2027 — Schedule (Team)</title>
+<style>body{margin:16px;background:#fff}h1{font-family:sans-serif;font-size:18px;color:#0f172a;margin:0 0 4px}p.sub{font-family:sans-serif;font-size:12px;color:#64748b;margin:0 0 12px}</style>
+</head>
+<body>
+<h1>TICAD Youth Drive 2027 — Schedule</h1>
+<p class="sub">For team members. Dates marked as milestones are provisional.</p>
+<div style="font-family:sans-serif;font-size:12px">
+<div id="chart"></div>
+<div style="margin-top:8px;font-size:12px;color:#475569" id="legend"></div>
+</div>
+<script>
+const startY = 2026, startM = 12, MONTHS = 12, WPM = 4, NW = MONTHS * WPM;
+const B = "#2563eb", D = "#b45309";
+const HEAD_BG = "#f1f5f9", OVERALL_BG = "#e8eef7";
+const monthNames = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const weekOf = s => {
+  const [y, m, d] = s.split('-').map(Number);
+  const mo = (y - startY) * 12 + (m - startM);
+  return mo * WPM + Math.min(WPM - 1, Math.floor((d - 1) / 7));
+};
+// Today (Japan time). Returns -1 when outside the displayed period.
+const todayStr = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Tokyo" });
+const [ty, tm] = todayStr.split('-').map(Number);
+const todayMo = (ty - startY) * 12 + (tm - startM);
+const todayCol = (todayMo >= 0 && todayMo < MONTHS) ? weekOf(todayStr) : -1;
+const todayLabel = todayCol >= 0 ? `Today (${todayStr})` : `Today (${todayStr}, outside period)`;
+document.getElementById('legend').innerHTML =
+  `<span style="display:inline-block;width:14px;height:9px;background:#2563eb;vertical-align:middle"></span> Period` +
+  `&nbsp;&nbsp;<span style="color:#b45309">◆</span> Milestone / recurring` +
+  `&nbsp;&nbsp;<span style="display:inline-block;width:3px;height:12px;background:#dc2626;vertical-align:middle"></span> ${todayLabel}`;
+
+const weeklyMeetings = [];
+for (let mo = 0; mo < MONTHS; mo++) {
+  const m = ((startM - 1 + mo) % 12) + 1;
+  const y = startY + Math.floor((startM - 1 + mo) / 12);
+  if (y === 2026 && m === 12) continue;
+  if (y === 2027 && m === 11) continue;
+  weeklyMeetings.push(`${y}-${String(m).padStart(2, "0")}-15`);
+}
+// item: [label, start, end, milestones]
+const groups = [
+  { name: "Overall", bg: OVERALL_BG, items: [
+    ["Project introduction (YT2025 participants)", null, null, ["2027-02-22"]],
+    ["Additional members join", null, null, ["2027-03-22"]],
+    ["Team activities", "2027-04-01", "2027-10-07", []],
+    ["Progress review meetings", null, null, ["2027-04-10", "2027-07-10"]],
+    ["Event (visits, pitch, awards)", null, null, ["2027-10-08"]]
+  ]},
+  { name: "TICAD Youth Initiative", items: [
+    ["Venue decision", null, null, ["2027-01-07"]],
+    ["General meeting (AJYA Secretariat)", null, null, weeklyMeetings],
+    ["Activity report", "2027-11-01", "2027-11-30", []]
+  ]},
+  { name: "Participant Recruitment", items: [
+    ["1st call (YT2025 participants)", "2026-12-23", "2027-01-17", []],
+    ["2nd call (additional members)", "2027-03-01", "2027-03-31", []],
+    ["Call for students with ideas", "2027-03-01", "2027-04-14", []]
+  ]},
+  { name: "Participant Support", items: [
+    ["Participant follow-up", "2027-02-01", "2027-10-31", []],
+    ["Project introduction facilitation", null, null, ["2027-02-22"]],
+    ["Online meet-and-greet", null, null, ["2027-04-10"]],
+    ["Overseas travel and visa support", "2027-05-01", "2027-05-31", []]
+  ]},
+  { name: "Mentors", items: [
+    ["Monthly report review", "2027-04-01", "2027-10-07", []],
+    ["Progress review facilitation", null, null, ["2027-04-10", "2027-07-10"]]
+  ]},
+  { name: "Awards & Judging Support", items: [
+    ["Requests to speakers and judges", "2027-04-01", "2027-04-30", []],
+    ["Confirm prize money", "2027-05-01", "2027-05-07", []],
+    ["Organise judging criteria", "2027-05-08", "2027-05-31", []]
+  ]},
+  { name: "Budget Management", items: [
+    ["Confirm prize money", "2027-05-01", "2027-05-07", []],
+    ["Finalise budget", "2027-06-01", "2027-06-30", []],
+    ["Settle accounts", "2027-10-01", "2027-10-31", []]
+  ]},
+  { name: "Programme & MC / Facilitation", items: [
+    ["Develop programme details", "2027-02-01", "2027-02-28", []],
+    ["Finalise programme and speakers", "2027-05-01", "2027-05-31", []],
+    ["Plan online streaming, interpretation", "2027-06-01", "2027-06-30", []],
+    ["Script, slides and venue layout", "2027-09-01", "2027-09-30", []]
+  ]},
+  { name: "Publicity", items: [
+    ["Promote participant applications", "2027-02-01", "2027-04-14", []],
+    ["Share participants' progress", "2027-04-01", "2027-10-31", []],
+    ["Promote visitor attendance", "2027-08-01", "2027-09-30", []]
+  ]}
+];
+const LW = 250, CW = 20;
+const monthBorder = w => (w % WPM === 0 ? "border-left:1px solid #94a3b8;" : "");
+const todayBorder = w => (w === todayCol ? "box-shadow:inset 2px 0 0 #dc2626;" : "");
+
+let html = `<div style="overflow:auto;max-height:620px;border:1px solid #cbd5e1;border-radius:8px;background:#fff">`;
+html += `<table style="border-collapse:separate;border-spacing:0;font-family:sans-serif;font-size:11px;color:#1e293b">`;
+html += `<tr>`;
+html += `<th style="position:sticky;top:0;left:0;z-index:5;background:#fff;width:${LW}px;min-width:${LW}px;height:24px;text-align:left;padding:0 8px;border-bottom:1px solid #cbd5e1;border-right:1px solid #cbd5e1;font-size:12px">Task</th>`;
+for (let mo = 0; mo < MONTHS; mo++) {
+  const m = (startM - 1 + mo) % 12;
+  const y = startY + Math.floor((startM - 1 + mo) / 12);
+  html += `<th colspan="4" style="position:sticky;top:0;z-index:3;background:#f8fafc;height:24px;border-bottom:1px solid #e2e8f0;border-left:1px solid #94a3b8;font-weight:600;font-size:12px">${monthNames[m]} ${y}</th>`;
+}
+html += `</tr><tr>`;
+html += `<th style="position:sticky;top:24px;left:0;z-index:5;background:#fff;height:20px;border-bottom:1px solid #cbd5e1;border-right:1px solid #cbd5e1"></th>`;
+for (let w = 0; w < NW; w++) {
+  const style = `position:sticky;top:24px;z-index:3;background:#f8fafc;width:${CW}px;min-width:${CW}px;height:20px;font-weight:400;font-size:9px;color:#64748b;border-bottom:1px solid #cbd5e1;` + monthBorder(w) + todayBorder(w);
+  html += `<th style="${style}">W${(w % WPM) + 1}</th>`;
+}
+html += `</tr>`;
+
+groups.forEach(g => {
+  const bg = g.bg || HEAD_BG;
+  html += `<tr><td style="position:sticky;left:0;z-index:2;background:${bg};width:${LW}px;min-width:${LW}px;font-weight:700;height:22px;padding:0 8px;font-size:12px;color:#0f172a;border-bottom:1px solid #e2e8f0;border-right:1px solid #cbd5e1;white-space:nowrap">${g.name}</td>`;
+  for (let w = 0; w < NW; w++) {
+    html += `<td style="height:22px;width:${CW}px;min-width:${CW}px;padding:0;background:${bg};border-bottom:1px solid #e2e8f0;${monthBorder(w)}${todayBorder(w)}"></td>`;
+  }
+  html += `</tr>`;
+
+  g.items.forEach(([label, s, e, marks]) => {
+    const lineColor = "#f1f5f9";
+    const state = Array(NW).fill(null);
+    if (s) for (let i = weekOf(s); i <= weekOf(e); i++) state[i] = "bar";
+    marks.forEach(d => { state[weekOf(d)] = "ms"; });
+    html += `<tr><td style="position:sticky;left:0;z-index:2;background:#fff;width:${LW}px;min-width:${LW}px;height:22px;padding:0 8px 0 20px;white-space:nowrap;border-bottom:1px solid ${lineColor};border-right:1px solid #cbd5e1">${label}</td>`;
+    for (let w = 0; w < NW; w++) {
+      const st = state[w];
+      const style = `height:22px;width:${CW}px;min-width:${CW}px;padding:0;text-align:center;border-bottom:1px solid ${lineColor};` + monthBorder(w) + todayBorder(w);
+      let inner = "";
+      if (st === "bar") inner = `<div style="height:9px;margin-top:6px;background:${B}"></div>`;
+      if (st === "ms") inner = `<span style="color:${D};font-size:13px;line-height:22px">◆</span>`;
+      html += `<td style="${style}">${inner}</td>`;
+    }
+    html += `</tr>`;
+  });
+});
+html += `</table></div>`;
+document.getElementById('chart').innerHTML = html;
+</script>
+</body>
+</html>
